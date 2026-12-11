@@ -14,6 +14,8 @@ const App = () => {
 
   const [selected, setSelected] = useState(0)
   const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
+  const mostVotes = Math.max(...votes)
+  const mostVoted = votes.indexOf(mostVotes)
 
   return (
     <div>
@@ -29,6 +31,9 @@ const App = () => {
       <button onClick={() => setSelected(Math.floor(Math.random() * anecdotes.length))}>
         next anecdote
       </button>
+      <h2>anecdote with most votes</h2>
+      <p>{anecdotes[mostVoted]}</p>
+      <p>has {mostVotes} votes</p>
     </div>
   )
 }
